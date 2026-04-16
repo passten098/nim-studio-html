@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fika Voice Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* VIEWPORT */
+.viewport {
+    width: 100vw;
+    height: 100vh;
+    overflow-y: scroll; /* Mengaktifkan scroll vertikal */
+    scroll-snap-type: y mandatory; /* Kunci setiap section saat discroll */
+scroll-snap-type: y mandatory; /* Ganti proximity ke mandatory agar animasi sinkron */
+    scroll-behavior: smooth;}
+/* SLIDER */
+.container {
+    display: flex;
+    flex-direction: column; /* Ubah dari baris ke kolom */
+    width: 100vw;
+    height: auto; /* Biarkan tinggi menyesuaikan konten */
+    transition: none; /* Kita tidak butuh transisi JS lagi */
+}
+
+section {
+    width: 100vw;
+    height: 100vh; /* Setiap section tetap 1 layar penuh */
+    flex-shrink: 0;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    scroll-snap-align: start; /* Mengunci scroll tepat di awal section */
+    position: relative;
+    z-index: 1; /* Background ada di lapisan 1 */
+}
+/* ================= BACKGROUND ================= */
+
+/* GANTI bg.jpg dengan nama file kamu */
+.home{
+    background: url('bg.jpg') center/cover no-repeat;
+    position: relative;
+}
+
+/* overlay biar teks kebaca */
+.home::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:
+        radial-gradient(circle at 30% 30%,
+            rgba(255,255,255,0.4),
+            rgba(255,230,180,0.2) 20%,
+            transparent 50%),
+
+        radial-gradient(circle at 60% 40%,
+            rgba(255,255,255,0.15),
+            transparent 40%),
+
+        radial-gradient(circle at 80% 70%,
+            rgba(255,255,255,0.1),
+            transparent 50%);
+
+    mix-blend-mode: screen;
+}
+.home::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 220, 0.35),
+            rgba(255, 220, 150, 0.15) 25%,
+            transparent 60%
+        );
+
+    mix-blend-mode: screen;
+    filter: blur(2px);
+    opacity:0.7;
+}
+@keyframes flareMove{
+    0%{
+        transform: translate(-10px, -10px) scale(1);
+        opacity:0.6;
+    }
+    100%{
+        transform: translate(10px, 10px) scale(1.05);
+        opacity:0.8;
+    }
+}
+
+.home::before,
+.home::after{
+    animation: flareMove 8s ease-in-out infinite alternate;
+}
+.visi{
+  background: url('bg.jpg') center/cover no-repeat;
+  position: relative;
+.visi {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Biar ke tengah vertikal */
+    align-items: center;     /* Biar ke tengah horizontal */
+    position: relative;
+}
+
+.bottom-links {
+    margin-top: 30px; /* Jarak antara box dan link */
+    display: flex;
+    gap: 30px;        /* Jarak antar link */
+}
+
+.bottom-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.bottom-links a:hover {
+    color: #ffd36b; /* Warna emas biar senada dengan top-bar */
+}
+}
+.box.show{
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+.visi .box{
+    transform: scale(0.6);
+    opacity: 0;
+    filter: blur(10px);
+    transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* saat halaman VISI aktif */
+.visi.active .box{
+    transform: scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+/* 🔥 overlay dibuat terang (BUKAN GELAP) */
+.visi::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Gunakan warna putih dengan transparansi (0.25) */
+    background: rgba(255, 255, 255, 0.25); 
+    z-index: 1;
+    pointer-events: none; /* Penting: biar teks di dalamnya bisa diklik */
+}
+
+
+.booking{
+    background:#fff9e6;
+}
+.top-bar{
+    display:flex;
+    justify-content:space-between; /* 🔥 ini penting */
+    align-items:center;
+}
+.top-logo{
+    margin-right:auto; /* dorong yang lain ke kanan */
+}
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position: relative;
+    z-index: 2;
+}
+
+}
+.top-logo::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-60%;
+    width:50%;
+    height:100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+}.top-logo{
+    background: linear-gradient(
+        to bottom,
+        #fff6d5,
+        #ffd36b,
+        #caa24a
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.top-logo:hover{
+    transform: translateY(-2px) scale(1.05);
+
+    text-shadow:
+        0 5px 15px rgba(0,0,0,1),
+        0 0 20px rgba(255,220,120,0.8),
+        0 0 40px rgba(255,180,80,0.6);
+}
+
+/* animasi jalan */
+.top-logo:hover::after{
+    animation: shine 0.8s ease;
+}
+
+@keyframes shine{
+    to{
+        left:120%;
+    }
+}
+.top-logo{
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:2px;
+
+    color:#fff;
+
+    /* 🔥 bayangan dalam + luar */
+    text-shadow:
+        0 2px 5px rgba(0,0,0,0.8),
+        0 0 10px rgba(255,200,120,0.6),
+        0 0 25px rgba(255,180,80,0.4);
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:0.3s ease;
+}
+.top-logo{
+    position: relative;
+    z-index: 101;
+}
+.top-bar::before{
+    z-index: 0;
+}
+
+.top-bar > *{
+    position: relative;
+    z-index: 2;
+}
+/* ===== TOP BAR NETFLIX STYLE ===== */
+.top-bar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 40px;
+
+    z-index:100;
+    position:relative; /* penting biar z-index aktif */
+    color:white;
+}
+.top-left span{
+    cursor:pointer;
+    color:#fff;
+    opacity:1;
+
+    text-shadow:
+        2px 2px 8px rgba(0,0,0,0.9);
+
+    transition: all 0.25s ease;
+}
+
+/* hover */
+.top-left span:hover{
+    transform: translate(-2px, -2px); /* kiri + atas */
+    text-shadow:
+        2px 4px 10px rgba(0,0,0,1),
+        0 0 12px rgba(255,255,255,0.3);
+}
+
+/* 🔥 saat diklik */
+.top-left span:active{
+    transform: translate(-4px, -6px) scale(1.05); /* lebih naik + ke kiri */
+
+    text-shadow:
+        0 6px 15px rgba(0,0,0,1),
+        0 0 20px rgba(255,255,255,0.6),
+        0 0 30px rgba(255,255,255,0.4);
+}
+
+/* garis tipis */
+.top-bar::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:4px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.856),
+        transparent
+    );
+}
+
+/* menu kiri */
+.top-bar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    padding:15px 40px;
+
+    z-index:10;
+
+    /* 🔥 coklat muda elegan */
+    background: linear-gradient(
+        135deg,
+        rgba(120, 80, 40, 0.55),
+        rgba(90, 55, 25, 0.65)
+    );
+
+    /* 🔥 blur glass */
+    backdrop-filter: blur(14px);
+
+    /* 🔥 border tipis glow */
+    border-bottom: 1px solid rgba(255, 210, 120, 0.25);
+
+    /* 🔥 shadow + glow */
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 20px rgba(255, 190, 100, 0.25);
+
+    transition: all 0.3s ease;
+}.top-left{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+.top-bar::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background: radial-gradient(
+        circle at 20% 50%,
+        rgba(255, 210, 120, 0.25),
+        transparent 60%
+    );
+
+    opacity:0.5;
+    pointer-events:none;
+}
+/* menu kanan */
+.top-left{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+.top-left span{
+    cursor:pointer;
+    color:#ffffff;
+    opacity:1;
+
+    text-shadow:
+        2px 2px 8px rgba(0,0,0,0.9),
+        0 0 10px rgba(255,255,255,0.2);
+
+    transition:0.3s ease;
+}
+.top-left span:hover{
+    opacity:1;
+}
+
+/* titik tiga kanan */
+.dots{
+    font-size:22px;
+    cursor:pointer;
+    color:#fff;
+    opacity:1;
+
+    text-shadow:
+        2px 2px 8px rgba(0,0,0,0.9),
+        0 0 12px rgba(255,255,255,0.25);
+
+    transition:0.3s ease;
+}
+.dots:hover{
+    transform: scale(1.2);
+    text-shadow:
+        2px 2px 10px rgba(0,0,0,1),
+        0 0 18px rgba(255,255,255,0.4);
+}
+/* TOP MENU */
+.top-menu{
+    display:flex;
+    gap:20px;
+}
+
+.top-menu span{
+    cursor:pointer;
+    color:white;
+    opacity:0.8;
+}
+
+.top-menu span:hover{
+    opacity:1;
+}
+
+/* HERO */
+
+.hero::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-50%;
+    width:50%;
+    height:100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: lightSweep 3s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes lightSweep{
+    to{
+        left:120%;
+    }
+}
+
+/* ===== CINEMATIC INTRO ===== */
+
+.hero{
+    margin-top:120px;
+    position:relative;
+    z-index:2;
+    color:white;
+}
+
+/* teks utama */
+.hero h1{
+    font-size:60px;
+    opacity:0;
+    transform: scale(0.9) translateY(30px);
+
+    animation: titleFade 2s ease forwards;
+    animation-delay: 0.5s;
+
+    text-shadow:
+        5px 5px 20px rgba(0,0,0,0.9),
+        0 0 40px rgba(255,200,120,0.3);
+}
+
+/* subtitle kecil */
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+    opacity:0;
+
+    animation: subtitleFade 2s ease forwards;
+    animation-delay: 1.5s;
+
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* animasi teks utama */
+@keyframes titleFade{
+    to{
+        opacity:1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* animasi subtitle */
+@keyframes subtitleFade{
+    to{
+        opacity:1;
+    }
+}
+
+/* ===== CINEMATIC INTRO FULL ===== */
+
+.intro{
+    position:fixed;
+    inset:0;
+    background:black;
+    z-index:9999;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* cahaya muncul */
+.intro-light{
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+
+    background: radial-gradient(circle,
+        rgba(255,200,120,0.8),
+        rgba(255,140,60,0.3),
+        transparent 70%
+    );
+
+    filter: blur(40px);
+    opacity:0;
+
+    animation: lightAppear 2s ease forwards;
+}
+
+/* logo */
+.intro-logo{
+    color:white;
+    font-size:50px;
+    font-weight:800;
+    letter-spacing:4px;
+
+    opacity:0;
+    transform: scale(0.8);
+
+    text-shadow:
+        0 0 20px rgba(255,200,120,0.6),
+        0 0 40px rgba(255,150,80,0.4);
+
+    animation: logoShow 2s ease forwards;
+    animation-delay:1s;
+}
+
+/* subtitle */
+.intro-sub{
+    margin-top:15px;
+    color:white;
+    font-size:18px;
+
+    opacity:0;
+    animation: subShow 2s ease forwards;
+    animation-delay:2s;
+}
+
+/* cahaya sweep */
+.intro::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-50%;
+    width:50%;
+    height:100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    animation: sweep 2s ease forwards;
+    animation-delay:2.5s;
+}
+
+/* animasi */
+@keyframes lightAppear{
+    to{ opacity:1; transform: scale(1.3); }
+}
+
+@keyframes logoShow{
+    to{ opacity:1; transform: scale(1); }
+}
+
+@keyframes subShow{
+    to{ opacity:1; }
+}
+
+@keyframes sweep{
+    to{ left:120%; }
+}
+
+/* fade out */
+.intro.hide{
+    animation: fadeOut 1s ease forwards;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* ================= BUTTON PREMIUM ================= */
+.btn{
+    position: relative;
+    overflow: hidden;
+
+    padding: 12px 22px;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-radius: 999px;
+
+    background: linear-gradient(to bottom,
+        #fff6d5 0%,
+        #ffe7a3 40%,
+        #ffd36b 100%);
+
+    color: #3a2f1b;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    /* ✨ cartoon 3D feel */
+    box-shadow:
+        0 6px 0 #caa24a,
+        0 10px 18px rgba(0,0,0,0.25);
+
+    transition: all 0.15s ease;
+}
+section{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    padding:40px;
+
+    transition: filter 0.8s ease, transform 0.8s ease;
+}
+
+/* efek saat tidak aktif */
+section:not(.active){
+    
+    transform: scale(0.98);
+    opacity: 0.8;
+}
+
+/* saat aktif */
+section.active{
+    filter: blur(0);
+    transform: scale(1);
+    opacity: 1;
+}
+/* hover = naik kayak button game */
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #caa24a,
+        0 14px 22px rgba(0,0,0,0.3);
+}
+
+/* click = ditekan masuk */
+.btn:active{
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #caa24a,
+        0 6px 10px rgba(0,0,0,0.2);
+}
+
+/* highlight glossy ala kartun */
+.btn::before{
+    content:'';
+    position:absolute;
+    top:5px;
+    left:10%;
+    width:80%;
+    height:40%;
+
+    background: rgba(255,255,255,0.5);
+    border-radius: 50px;
+
+    filter: blur(2px);
+}
+/* ================= MENU ================= */
+
+.menu button{
+    background:none;
+    border:none;
+    color:white;
+
+    padding:10px 14px;
+    width:160px;
+    text-align:left;
+
+    cursor:pointer;
+
+    border-radius:10px;
+
+    transition: all 0.25s ease;
+
+    text-shadow:2px 2px 8px rgba(0,0,0,0.8);
+}
+
+/* hover = TERANGKAT + BAYANGAN */
+.menu button:hover{
+    transform: translateY(-4px) scale(1.03);
+
+    background: rgba(255,255,255,0.12);
+
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.5),
+        0 0 12px rgba(255,255,255,0.2);
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,0.4);
+}
+
+/* klik = ditekan */
+.menu button:active{
+    transform: translateY(-1px) scale(0.98);
+
+    box-shadow:
+        0 5px 10px rgba(0,0,0,0.4);
+}
+
+.menu{
+    position:absolute;
+    right:0;
+    top:40px;
+
+    display:none;
+    flex-direction:column;
+
+    background: rgba(30, 30, 30, 0.35);
+    backdrop-filter: blur(12px);
+
+    border-radius:14px;
+    padding:8px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+
+    overflow:hidden;
+}
+.top-right{
+    position:relative;
+}
+
+.about{
+  padding:100px 10%;
+  /* Ini penyebab background jadi gelap/hitam */
+  background: linear-gradient(135deg,#0a0a0a,#141414);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.about-container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:60px;
+  position:relative;
+  z-index:2;
+}
+
+.about-text h2{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.about-text p{
+  color:#cfcfcf;
+  line-height:1.7;
+  margin-bottom:15px;
+  max-width:500px;
+}
+
+.about-buttons{
+  margin-top:20px;
+  display:flex;
+  gap:15px;
+}
+
+.about-buttons button{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  transition:0.3s;
+}
+
+.about-buttons button:hover{
+  background:linear-gradient(90deg,#ff7a18,#ff3c7d);
+  transform:translateY(-3px);
+}
+
+.about-card .glass{
+  width:300px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.about-card li{
+  margin:10px 0;
+  color:#ddd;
+}
+
+/* responsive */
+@media(max-width:768px){
+  .about-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .about-text p{
+    max-width:100%;
+  }
+}
+
+/* dropdown box */
+.menu{
+    position:absolute;
+    right:0;
+    top:40px;
+
+    display:none;
+    flex-direction:column;
+
+    padding:10px;
+    border-radius:16px;
+
+    /* 🔥 warna coklat tua transparan */
+    background: linear-gradient(
+        145deg,
+        rgba(35, 20, 10, 0.85),
+        rgba(20, 10, 5, 0.9)
+    );
+
+    /* 🔥 glass blur */
+    backdrop-filter: blur(15px);
+
+    /* 🔥 border glow tipis */
+    border: 1px solid rgba(255, 200, 120, 0.15);
+
+    /* 🔥 shadow luar + glow */
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.7),
+        0 0 25px rgba(255, 180, 80, 0.25),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    overflow:hidden;
+
+    transition: all 0.3s ease;
+}.menu::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background: radial-gradient(
+        circle at 30% 20%,
+        rgba(255, 200, 120, 0.25),
+        transparent 60%
+    );
+
+    opacity:0.6;
+    pointer-events:none;
+}
+
+/* button dropdown */
+.menu button{
+    position: relative;
+    background:none;
+    border:none;
+    color:white;
+
+    padding:10px 14px;
+    width:160px;
+    text-align:left;
+
+    cursor:pointer;
+    border-radius:10px;
+
+    overflow:hidden;
+
+    transition: all 0.3s ease;
+
+    text-shadow:2px 2px 8px rgba(0,0,0,0.8);
+}
+.menu button::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 220, 120, 0.95),
+        rgba(255, 190, 80, 0.85)
+    );
+
+    border-radius:10px;
+
+    opacity:0;
+    transform: scale(0.85);
+
+    transition:0.3s ease;
+
+    z-index:-1;
+}
+.menu button:hover::before{
+    opacity:1;
+    transform: scale(1);
+}
+
+.menu button:hover{
+    color:#2b1d0e;
+
+    text-shadow:none;
+
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 0 15px rgba(255, 210, 120, 0.7),
+        0 0 30px rgba(255, 200, 100, 0.5);
+}
+.menu button.active::before{
+    opacity:1;
+    transform: scale(1);
+}.menu button:hover{
+    filter: brightness(1.1);
+}
+
+.menu button.active{
+    color:#2b1d0e;
+
+    text-shadow:none;
+
+    box-shadow:
+        0 0 20px rgba(255, 210, 120, 0.8),
+        0 0 40px rgba(255, 200, 100, 0.6);
+}
+
+/* WA & IG style */
+.top-left a{
+    color:white;
+    text-decoration:none;
+    margin-right:20px;
+
+    text-shadow:2px 2px 8px rgba(0,0,0,0.9);
+    transition:0.2s;
+}
+
+.top-left a:hover{
+    transform:translateY(-2px);
+    text-shadow:0 0 12px rgba(255,255,255,0.4);
+}
+
+
+.about-title{
+    font-size:42px;
+    color:white;
+
+    text-align:center;
+    margin-bottom:20px;
+
+    text-shadow:
+        2px 2px 10px rgba(0,0,0,0.8),
+        0 0 15px rgba(255,255,255,0.3);
+
+    letter-spacing:3px;
+    position:relative;
+}
+
+/* garis putih bawah */
+.about-title::after{
+    content:'';
+    display:block;
+    width:120px;
+    height:2px;
+
+    background:white;
+    margin:12px auto 0 auto;
+
+    box-shadow:0 0 10px rgba(255,255,255,0.5);
+}
+/* FLOAT NAV */
+.nav-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:flex;
+    gap:10px;
+}
+
+.top-left a{
+    position: relative;
+    padding:6px 12px;
+    border-radius:10px;
+    transition:0.3s ease;
+}
+
+/* box kuning muncul */
+.top-left a::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 220, 120, 0.9),
+        rgba(255, 190, 80, 0.8)
+    );
+
+    border-radius:10px;
+
+    opacity:0;
+    transform: scale(0.9);
+
+    transition:0.3s ease;
+
+    z-index:-1;
+}
+
+/* hover efek */
+.top-left a:hover::before{
+    opacity:1;
+    transform: scale(1);
+}
+
+/* text jadi hitam */
+.top-left a:hover{
+    color:#2b1d0e;
+
+    text-shadow:none;
+
+    box-shadow:
+        0 0 12px rgba(255, 210, 120, 0.7),
+        0 0 25px rgba(255, 200, 100, 0.5);
+}
+/* POPUP */
+#popupVisi{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:600px;
+
+    display:none;
+    padding:25px;
+
+    background:rgba(0,0,0,0.4);
+    backdrop-filter: blur(15px);
+
+    border-radius:20px;
+
+    justify-content:space-between;
+    gap:20px;
+
+    align-items:center;
+}.popup-box{
+    transition: 0.3s ease;
+}
+
+/* default (sudah kamu punya) */
+.popup-box{
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* 🔥 saat dipilih */
+.popup-box.active{
+    background: white;
+    color: black;
+    transform: scale(1.12) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.box{
+    margin-top:50px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+
+    padding:50px 60px;   /* 🔥 lebih besar */
+    border-radius:30px;
+
+    max-width:1000px;     /* 🔥 biar lebar enak */
+    margin-left:auto;
+    margin-right:auto;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+/* kotak dasar */
+.popup-box{
+    flex:1;
+    padding:20px;
+    border-radius:15px;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.35s ease;
+
+    transform: scale(1);
+    opacity: 0.8;
+}
+
+/* 🔥 saat “keangkat” (hover) */
+.popup-box:hover{
+    background: white;
+    color: black;
+
+    transform: scale(1.15) translateY(-10px);
+    opacity: 1;
+    z-index: 10;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* teks ikut berubah warna (biar aman semua child) */
+.popup-box:hover *{
+    color: black;
+}
+
+/* hover efek maju */
+.popup-box:hover{
+    transform: scale(1.15) translateY(-10px);
+    opacity:1;
+    z-index:10;
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* kalau salah satu disentuh, yang lain mengecil */
+.popup:hover .popup-box:not(:hover){
+    transform: scale(0.9);
+    opacity:0.5;
+    filter: blur(1px);
+}
+
+/* tombol close */
+.close-btn{
+    position:absolute;
+    bottom:-60px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ================= ANIMASI ================= */
+.fade-zoom{
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.fade-zoom.active{
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="viewport">
+<div class="container" id="slider">
+
+<!-- HOME -->
+<section class="home fade-zoom active">
+    
+   <div class="top-bar">
+<div class="top-logo">NIM STUDIO</div>
+    <!-- LEFT / MENU -->
+    <div class="top-left">
+        <a href="https://wa.me/6285784601521" target="_blank">WhatsApp</a>
+       <a href="https://instagram.com/thekindeer_" target="_blank" class="ig-btn">
+  Instagram
+  <a href="https://discord.gg/amF4gj9ZB" target="_blank">Discord</a>
+      
+</a></div>
+
+    <!-- RIGHT DOTS -->
+    <div class="top-right">
+        <span class="dots" onclick="toggleMenu()">⋯</span>
+
+        <div class="menu" id="menu">
+            <button onclick="goTo(0)">Home</button>
+<button onclick="goTo(1)">Visi</button>
+<button onclick="goTo(2)">Booking</button>
+        </div>
+        <script>
+function goTo(index) {
+  const sections = document.querySelectorAll("section");
+
+  sections[index].scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+    </div>
+
+</div>
+<div class="nav">
+
+    <div class="menu-wrapper">
+       
+        <div class="menu" id="menu">
+            <button onclick="goTo(0)">Home</button>
+            <button onclick="goTo(1)">Visi</button>
+            <button onclick="goTo(2)">Booking</button>
+        </div>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Welcome to <br> NIM Voice Studio</h1>
+    <p>Where voices come to life and when yah gue jsjs</p>
+</div>
+</section>
+
+<!-- VISI -->
+<section class="visi fade-zoom">
+ <h3 class="about-title">ABOUT US</h3>
+
+
+</section>
+
+<!-- BOOKING -->
+<section class="booking fade-zoom">
+<h2></h2>
+
+<div class="box">
+<p>Tim voice actor siap bantu project kamu 🎤</p>
+</div>
+
+</section>
+
+</div>
+</div>
+
+<!-- FLOAT NAV -->
+<div class="nav-float">
+<button class="btn" onclick="back()">⬅</button>
+<button class="btn" onclick="next()">➡</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popupVisi">
+
+  <div class="popup-box left">
+    <h3>Visi</h3>
+    <p>Fika Voice Studio menjadi voice talent profesional
+         yang mampu menghadirkan suara karakter yang imut,
+          hidup, dan berkualitas tinggi untuk berbagai 
+          kebutuhan seperti animasi, game, dan iklan.
+
+   </p>
+  </div>
+
+  <div class="popup-box right">
+    <h3>Misi</h3>
+    <p> Menyediakan layanan pengisian suara yang profesional,
+         cepat, dan berkualitas studio, serta memastikan setiap hasil audio terdengar bersih, ekspresif, 
+        dan sesuai dengan karakter yang dibutuhkan klien.</p>
+  </div>
+
+</div>
+
+<script>
+let index=0;
+const slider=document.getElementById("slider");
+
+function update(){
+    slider.style.transform=`translateX(-${index*100}vw)`;
+
+    const sections=document.querySelectorAll("section");
+
+    sections.forEach((sec,i)=>{
+        sec.classList.toggle("active", i===index);
+    });
+
+    // 🔥 POPUP HANYA DI VISI (index 1)
+    const popup = document.getElementById("popupVisi");
+
+    if(index === 1){
+        popup.style.display = "flex";
+    } else {
+        popup.style.display = "none";
+    }
+}
+
+function closePopup(){
+    document.getElementById("popupVisi").style.display = "none";
+}const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        } 
+        // Hapus else { entry.target.classList.remove('active'); } 
+        // Jika ingin animasi tidak hilang saat scroll ke atas sedikit,
+        // biarkan class 'active' tetap menempel.
+    });
+}, {
+    threshold: 0.5, // Trigger saat 50% section terlihat
+    root: document.querySelector('.viewport')
+});
+const boxes = document.querySelectorAll(".popup-box");
+
+boxes.forEach(box => {
+    box.addEventListener("click", () => {
+
+        // reset semua
+        boxes.forEach(b => b.classList.remove("active"));
+
+        // aktifkan yang diklik
+        box.classList.add("active");
+    });let index = 0;
+const slider = document.getElementById("slider");
+const totalSections = 3; // Sesuaikan dengan jumlah section kamu
+let isScrolling = false; // Debounce agar scroll tidak terlalu sensitif
+
+function update() {
+    slider.style.transform = `translateX(-${index * 100}vw)`;
+    const sections = document.querySelectorAll("section");
+    sections.forEach((sec, i) => {
+        sec.classList.toggle("active", i === index);
+    });
+
+    const popup = document.getElementById("popupVisi");
+    popup.style.display = (index === 1) ? "flex" : "none";
+}
+
+// Tambahkan Event Listener untuk Scroll Mouse
+window.addEventListener("wheel", (e) => {
+    if (isScrolling) return;
+
+    isScrolling = true;
+    
+    // Scroll ke bawah (next) atau ke atas (back)
+    if (e.deltaY > 0) {
+        if (index < totalSections - 1) index++;
+    } else {
+        if (index > 0) index--;
+    }
+    
+    update();
+
+    // Beri jeda 1 detik agar scroll tidak loncat-loncat
+    setTimeout(() => {
+        isScrolling = false;
+    }, 1000);
+});
+});
+function next(){ if(index<2){index++; update();} }
+function back(){ if(index>0){index--; update();} }
+
+function toggleMenu(){
+    let m=document.getElementById("menu");
+    m.style.display=m.style.display==="flex"?"none":"flex";
+}
+
+function goTo(i){
+    index=i;
+    update();
+}
+function showPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+
+
+function showAboutPopup(){
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+    document.getElementById("popupVisi").style.display="none";
+}
+
+
+const frameWidth = 300;
+const frameHeight = 300;
+
+const cols = 4;
+const totalFrames = 11;
+
+let frame = 0;
+animate();
+</script>
+</body>
+</html>
